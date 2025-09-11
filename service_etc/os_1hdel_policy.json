@@ -1,0 +1,50 @@
+{
+    "id": "delete-after-1h",
+    "seqNo": 0,
+    "primaryTerm": 1,
+    "policy": {
+        "policy_id": "delete-after-1h",
+        "description": "Delete index 1 hour after creation",
+        "last_updated_time": 1754023812082,
+        "schema_version": 21,
+        "error_notification": null,
+        "default_state": "hot",
+        "states": [
+            {
+                "name": "hot",
+                "actions": [],
+                "transitions": [
+                    {
+                        "state_name": "delete",
+                        "conditions": {
+                            "min_index_age": "1h"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "delete",
+                "actions": [
+                    {
+                        "retry": {
+                            "count": 3,
+                            "backoff": "exponential",
+                            "delay": "1m"
+                        },
+                        "delete": {}
+                    }
+                ],
+                "transitions": []
+            }
+        ],
+        "ism_template": [
+            {
+                "index_patterns": [
+                    "example-index-*"
+                ],
+                "priority": 0,
+                "last_updated_time": 1754023812082
+            }
+        ]
+    }
+}

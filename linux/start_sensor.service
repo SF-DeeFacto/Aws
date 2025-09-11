@@ -1,0 +1,16 @@
+[Unit]
+Description=Start sensor at %I
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 여기서는 WorkingDirectory를 쓰지 않습니다.
+ExecStart=/bin/bash -lc 'cd "%I" && exec ./start.sh'
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

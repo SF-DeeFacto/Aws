@@ -1,0 +1,17 @@
+# Agent Name
+
+deefacto-mes-agent
+
+# Action Group
+
+[Name]
+mes-data-fetch
+
+[description]
+이 작업은 mes 데이터와 zone에 있는 센서들의 데이터를 불러오는 작업입니다.
+
+[Action Group function]
+Name: fetch_mesdata
+description: 이 함수는 mes 생산량이 Bad인 경우에, 그 zone에 설치된 센서들에서 발생한 데이터의 값들을 불러오는 함수입니다.
+parameter:
+    - zone(type-string, essential): "zone" 파라미터는 Bedrock Agent에서 전달받아 Athena 쿼리 시 테이블 이름으로 사용되는 값입니다.

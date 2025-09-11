@@ -1,0 +1,21 @@
+# Agent Name
+
+deefacto-report-agent
+
+# Action Group
+
+[Name]
+sensor_report_generation
+
+[description]
+Workgroup that aggregates IoT sensor data into summaries, generates graphs by retrieving interval data for alerts,
+stores the results in S3, and returns the corresponding URL.
+
+[Action Group function]
+Name: generate_report
+description: Generates summary charts based on the input zone pattern and period (KST), and for all alerts within the same period,
+             creates fixed ±10 minutes (KST) alert charts, then returns the HTML report URL.
+parameter:
+    - zone(type-string): Zone identifier to query. Supports exact ID ("a01") or prefix ("a%"). Prefix selects all zones starting with the given letters.
+    - start(type-string): Start time in KST. Format "YYYY-MM-DD HH:MM:SS". Window is [start, end); start is inclusive.
+    - end(type-string): End time in KST. Format "YYYY-MM-DD HH:MM:SS". Window is [start, end); end is exclusive.
